@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Flask + PostgreSQL App</title>
+</head>
+<body>
+    <h1>Student App (Flask + PostgreSQL on Render)</h1>
+    <form method="POST" action="/add">
+        <input type="text" name="name" placeholder="Enter Student Name" required>
+        <button type="submit">Add</button>
+    </form>
+    <h2>Student List:</h2>
+    <ul>
+        {% for r in rows %}
+            <li>{{ r[1] }}</li>
+        {% endfor %}
+    </ul>
+</body>
+</html>
