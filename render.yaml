@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: flask-postgres-render
+    env: python
+    plan: free
+    buildCommand: "pip install -r requirements.txt"
+    startCommand: "gunicorn app:app"
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: postgres-flask-db
+          property: connectionString
+
+databases:
+  - name: postgres-flask-db
